@@ -50,6 +50,31 @@ public class ZonaLogistica {
         return indiceMejor;
     }
     
+    public synchronized Paquete sacarDeRuta(String ruta) throws InterruptedException {
+        int indice = buscarIndiceDeRuta(ruta);
+        while (indice == -1) {
+            wait();
+            indice = buscarIndiceDeRuta(ruta);
+        }
+        Paquete p = paquetes.eliminarEn(indice);
+        notifyAll();
+        return p;
+    }
+
+    
+    private int buscarIndiceDeRuta(String ruta) {
+        int indiceMejor = -1;
+        int mejorNivel = 99;
+        for (int i = 0; i < paquetes.tamano(); i++) {
+            Paquete p = paquetes.obtener(i);
+            if (p.getRuta().equals(ruta) && p.getPrioridad().getNivel() < mejorNivel) {
+                mejorNivel = p.getPrioridad().getNivel();
+                indiceMejor = i;
+            }
+        }
+        return indiceMejor;
+    }
+    
     public synchronized void quitar(Paquete p) {
         paquetes.eliminar(p);
         notifyAll();
