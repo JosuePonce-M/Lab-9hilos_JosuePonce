@@ -150,6 +150,7 @@ public class CentroControl {
         entregados.limpiar();
         devueltos.limpiar();
         estadisticas.reiniciar();
+        HiloRecepcion.reiniciarContador();
         registro.limpiar();
         iniciar();
     }

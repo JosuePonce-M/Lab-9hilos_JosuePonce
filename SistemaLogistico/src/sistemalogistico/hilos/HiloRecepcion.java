@@ -16,7 +16,7 @@ public class HiloRecepcion extends Thread {
     private Registro registro;
     private Estadisticas estadisticas;
     private Random random = new Random();
-    private int contador = 0;
+    private static int contador = 0;
 
     private String[] clientes = {
         "Carlos Mejía", "María Fernanda Reyes", "José Luis Banegas",
@@ -42,6 +42,11 @@ public class HiloRecepcion extends Thread {
         this.control = control;
         this.registro = registro;
         this.estadisticas = estadisticas;
+    }
+
+    // Lo llama REINICIAR para empezar otra vez desde PKG-001
+    public static void reiniciarContador() {
+        contador = 0;
     }
 
     private Paquete generarPaquete() {

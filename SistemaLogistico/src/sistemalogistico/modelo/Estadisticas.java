@@ -24,6 +24,10 @@ public class Estadisticas {
         entregasPorRepartidor[numRepartidor - 1]++;
     }
 
+    public synchronized int getEntregasRepartidor(int numRepartidor) {
+        return entregasPorRepartidor[numRepartidor - 1];
+    }
+
     public synchronized void registrarDevuelto() {
         devueltos++;
     }

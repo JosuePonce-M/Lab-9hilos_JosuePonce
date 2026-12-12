@@ -214,7 +214,7 @@ public class VentanaPrincipal extends JFrame {
                     + " - " + r.getNombre() + "</b><br>" + r.getRuta()
                     + "<br>Estado: " + r.getEstado()
                     + "<br>Capacidad: " + r.getCantidadCarga() + "/" + r.getCapacidad() + lleno
-                    + "<br>Entregados: " + r.getTotalEntregados() + "</center></html>");
+                    + "<br>Entregados: " + centro.getEstadisticas().getEntregasRepartidor(r.getIdRep()) + "</center></html>");
         }
 
        
