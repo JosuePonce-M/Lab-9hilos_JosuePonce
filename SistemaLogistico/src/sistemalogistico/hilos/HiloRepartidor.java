@@ -21,6 +21,7 @@ public class HiloRepartidor extends Thread {
     private volatile EstadoRep estado = EstadoRep.DISPONIBLE;
     private volatile int totalEntregados = 0;
     private volatile int cantidadCarga = 0;
+    private volatile Paquete entregandoAhora = null; 
 
     private ListaEnlazada<Paquete> carga = new ListaEnlazada<>(); 
     private ZonaLogistica expedicion;
@@ -70,7 +71,9 @@ public class HiloRepartidor extends Thread {
             control.esperarSiPausado();
             Paquete p = expedicion.sacarDeRuta(ruta);
             estado = EstadoRep.CARGANDO;
-            carga.agregar(p);
+            synchronized (carga) {
+                carga.agregar(p);
+            }
             cantidadCarga = carga.tamano();
             registro.agregar(p.getCodigo() + " asignado a " + nombre + " (" + ruta + ") "
                     + cantidadCarga + "/" + capacidad);
@@ -88,7 +91,11 @@ public class HiloRepartidor extends Thread {
 
         while (carga.estaVacia() == false) {
             control.esperarSiPausado();
-            Paquete p = carga.eliminarEn(0);
+            Paquete p;
+            synchronized (carga) {
+                p = carga.eliminarEn(0);
+            }
+            entregandoAhora = p;
             estado = EstadoRep.ENTREGANDO;
             Thread.sleep(1000);
 
@@ -101,7 +108,9 @@ public class HiloRepartidor extends Thread {
                 } else {
                     registro.agregar(p.getCodigo() + " Intento " + p.getIntentos() + " → Cliente ausente");
                     p.cambiarEstado(EstadoPaq.EN_REPARTO);
-                    carga.agregar(p); 
+                    synchronized (carga) {
+                        carga.agregar(p);
+                    }
                 }
             } else {
                 p.cambiarEstado(EstadoPaq.ENTREGADO);
@@ -110,6 +119,7 @@ public class HiloRepartidor extends Thread {
                 estadisticas.registrarEntrega(p, id);
                 registro.agregar(p.getCodigo() + " entregado por " + nombre);
             }
+            entregandoAhora = null;
             cantidadCarga = carga.tamano();
             estado = EstadoRep.EN_RUTA;
         }
@@ -120,6 +130,23 @@ public class HiloRepartidor extends Thread {
         estado = EstadoRep.REGRESANDO;
         registro.agregar(nombre + " regresando al centro");
         Thread.sleep(2000);
+    }
+
+   
+    public Paquete buscarEnCarga(String codigo) {
+        Paquete enMano = entregandoAhora;
+        if (enMano != null && enMano.getCodigo().equals(codigo)) {
+            return enMano;
+        }
+        synchronized (carga) {
+            for (int i = 0; i < carga.tamano(); i++) {
+                Paquete p = carga.obtener(i);
+                if (p.getCodigo().equals(codigo)) {
+                    return p;
+                }
+            }
+        }
+        return null;
     }
 
     public int getIdRep() { return id; }
