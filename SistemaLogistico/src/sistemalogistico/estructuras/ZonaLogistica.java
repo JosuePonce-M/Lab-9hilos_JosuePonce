@@ -49,6 +49,11 @@ public class ZonaLogistica {
         }
         return indiceMejor;
     }
+    
+    public synchronized void quitar(Paquete p) {
+        paquetes.eliminar(p);
+        notifyAll();
+    }
 
     public synchronized int getOcupacion() {
         return paquetes.tamano();
