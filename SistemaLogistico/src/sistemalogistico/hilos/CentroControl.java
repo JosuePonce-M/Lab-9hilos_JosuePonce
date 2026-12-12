@@ -3,6 +3,7 @@ package sistemalogistico.hilos;
 
 import sistemalogistico.estructuras.ZonaLogistica;
 import sistemalogistico.modelo.Estadisticas;
+import sistemalogistico.modelo.Paquete;
 import sistemalogistico.modelo.Registro;
 public class CentroControl {
 
@@ -151,6 +152,31 @@ public class CentroControl {
         estadisticas.reiniciar();
         registro.limpiar();
         iniciar();
+    }
+
+    
+    public String buscarPaquete(String codigo) {
+        ZonaLogistica[] zonas = {recepcion, almacen, clasificacion, empaquetado,
+                                 expedicion, entregados, devueltos};
+        for (int i = 0; i < zonas.length; i++) {
+            Paquete p = zonas[i].buscarPorCodigo(codigo);
+            if (p != null) {
+                return p.getFicha() + "\nUbicación:   " + zonas[i].getNombre();
+            }
+        }
+        for (int i = 0; i < clasificadores.length; i++) {
+            Paquete p = clasificadores[i].getActual();
+            if (p != null && p.getCodigo().equals(codigo)) {
+                return p.getFicha() + "\nUbicación:   " + clasificadores[i].getName();
+            }
+        }
+        for (int i = 0; i < repartidores.length; i++) {
+            Paquete p = repartidores[i].buscarEnCarga(codigo);
+            if (p != null) {
+                return p.getFicha() + "\nUbicación:   Vehículo de " + repartidores[i].getNombre();
+            }
+        }
+        return null;
     }
 
     public ZonaLogistica getRecepcion() { return recepcion; }
