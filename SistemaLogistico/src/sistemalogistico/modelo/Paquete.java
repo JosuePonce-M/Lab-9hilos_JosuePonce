@@ -69,6 +69,19 @@ public class Paquete {
     public synchronized int getIntentos() { return intentos; }
     public long getTiempoCreacion() { return tiempoCreacion; }
 
+    
+    public synchronized String getFicha() {
+        return "Código:      " + codigo + "\n"
+                + "Cliente:     " + cliente + "\n"
+                + "Dirección:   " + direccion + "\n"
+                + "Ciudad:      " + ciudad + "\n"
+                + "Peso:        " + peso + " kg\n"
+                + "Prioridad:   " + prioridad + "\n"
+                + "Estado:      " + estado + "\n"
+                + "Ruta:        " + ruta + "\n"
+                + "Intentos:    " + intentos;
+    }
+
     @Override
     public String toString() {
         return codigo + " [" + prioridad + "]";
