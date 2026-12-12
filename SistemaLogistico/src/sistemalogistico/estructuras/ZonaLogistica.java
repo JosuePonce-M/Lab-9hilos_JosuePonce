@@ -85,6 +85,17 @@ public class ZonaLogistica {
         return texto;
     }
     
+   
+    public synchronized Paquete buscarPorCodigo(String codigo) {
+        for (int i = 0; i < paquetes.tamano(); i++) {
+            Paquete p = paquetes.obtener(i);
+            if (p.getCodigo().equals(codigo)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
     public synchronized void quitar(Paquete p) {
         paquetes.eliminar(p);
         notifyAll();
