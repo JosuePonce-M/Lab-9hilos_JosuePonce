@@ -15,7 +15,7 @@ public class HiloAlmacen extends Thread {
     private controlSimu control;
     private Registro registro;
 
-    public HiloAlmacen(ZonaLogistica recepcion, ZonaLogistica almace ,  controlSimu control, Registro registro) {
+    public HiloAlmacen(ZonaLogistica recepcion, ZonaLogistica almacen ,  controlSimu control, Registro registro) {
         super("Almacenero");
         this.recepcion = recepcion;
         this.almacen = almacen;
