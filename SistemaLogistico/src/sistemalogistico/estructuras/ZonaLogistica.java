@@ -1,0 +1,77 @@
+
+package sistemalogistico.estructuras;
+
+
+import sistemalogistico.modelo.Paquete;
+
+public class ZonaLogistica {
+
+    private String nombre;
+    private int capacidad;
+    private ListaEnlazada<Paquete> paquetes;
+
+    public ZonaLogistica(String nombre, int capacidad) {
+        this.nombre = nombre;
+        this.capacidad = capacidad;
+        this.paquetes = new ListaEnlazada<>();
+    }
+
+    
+    public synchronized void poner(Paquete p) throws InterruptedException {
+        while (paquetes.tamano() >= capacidad) {
+            wait();
+        }
+        paquetes.agregar(p);
+        notifyAll();
+    }
+
+    
+    public synchronized Paquete sacar() throws InterruptedException {
+        while (paquetes.estaVacia()) {
+            wait();
+        }
+        int indiceMejor = buscarIndicePrioritario();
+        Paquete p = paquetes.eliminarEn(indiceMejor);
+        notifyAll();
+        return p;
+    }
+
+  
+    private int buscarIndicePrioritario() {
+        int indiceMejor = 0;
+        int mejorNivel = paquetes.obtener(0).getPrioridad().getNivel();
+        for (int i = 1; i < paquetes.tamano(); i++) {
+            int nivel = paquetes.obtener(i).getPrioridad().getNivel();
+            if (nivel < mejorNivel) {
+                mejorNivel = nivel;
+                indiceMejor = i;
+            }
+        }
+        return indiceMejor;
+    }
+
+    public synchronized int getOcupacion() {
+        return paquetes.tamano();
+    }
+
+    public synchronized boolean estaLlena() {
+        return paquetes.tamano() >= capacidad;
+    }
+
+    public synchronized String getContenido() {
+        return paquetes.recorrerLi();
+    }
+
+    public synchronized void limpiar() {
+        paquetes.limpiar();
+        notifyAll();
+    }
+
+    public int getCapacidad() {
+        return capacidad;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+}
