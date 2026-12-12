@@ -66,7 +66,7 @@ public class HiloRecepcion extends Thread {
                 estadisticas.registrarGenerado();
                 registro.agregar(p.getCodigo() + " recibido (" + p.getCiudad()
                         + ", " + p.getPeso() + " kg, " + p.getPrioridad() + ")");
-                Thread.sleep(1000 + random.nextInt(2001)); 
+               Thread.sleep(300 + random.nextInt(501));
             } catch (InterruptedException e) {
                 break; 
             }
