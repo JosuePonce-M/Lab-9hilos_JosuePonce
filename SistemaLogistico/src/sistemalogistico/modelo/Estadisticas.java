@@ -39,11 +39,13 @@ public class Estadisticas {
         return (sumaTiempos / 1000.0) / entregados;
     }
 
-    public synchronized String getResumen() {
+  
+    public synchronized String getResumen(int pendientes) {
         String texto = "Paquetes generados: " + generados + "\n"
                 + "Entregados: " + entregados + "\n"
                 + "Devueltos: " + devueltos + "\n"
-                + "En proceso: " + getEnProceso() + "\n\n"
+                + "En proceso: " + (getEnProceso() - pendientes) + "\n"
+                + "Pendientes: " + pendientes + "\n\n"
                 + "Tiempo promedio: " + String.format("%.1f", getPromedioSegundos()) + " s\n\n";
         for (int i = 0; i < entregasPorRepartidor.length; i++) {
             texto += "Repartidor " + (i + 1) + ": " + entregasPorRepartidor[i] + "\n";
