@@ -74,6 +74,16 @@ public class ZonaLogistica {
         }
         return indiceMejor;
     }
+    public synchronized String getContenidoDeRuta(String ruta) {
+        String texto = "";
+        for (int i = 0; i < paquetes.tamano(); i++) {
+            Paquete p = paquetes.obtener(i);
+            if (p.getRuta().equals(ruta)) {
+                texto = texto + p.toString() + "\n";
+            }
+        }
+        return texto;
+    }
     
     public synchronized void quitar(Paquete p) {
         paquetes.eliminar(p);
